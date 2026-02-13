@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HAPPY HELO</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    animation: bg 4s infinite linear;
+    text-align: center;
+}
+
+@keyframes bg {
+    0% { background: red; }
+    20% { background: orange; }
+    40% { background: yellow; }
+    60% { background: lime; }
+    80% { background: cyan; }
+    100% { background: magenta; }
+}
+
+.main-text {
+    font-size: 30px;
+    font-weight: normal;
+    color: red; /* текст красный */
+    margin-top: 20px;
+}
+
+img.random {
+    position: absolute;
+    width: 120px;
+    animation: spin 6s infinite linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#drawing {
+    width: 300px;
+    margin-top: 20px;
+    border: 10px solid white;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#caption {
+    font-size: 24px;
+    color: red;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-text">
+HAPPY ARE U HAPPY HELO?<br>
+ARE YOU HAPPY NOW?<br>
+WHY DID YOU DO THIS TO ME HELO WHY?
+</div>
+
+<!-- ТВОЙ РИСУНОК -->
+<img id="drawing" src="YOUR_IMAGE_LINK_HERE">
+
+<!-- ТЕКСТ ПОД РИСУНКОМ -->
+<div id="caption">
+    Этот текст под рисунком
+</div>
+
+<script>
+// МУЗЫКА (запуск после первого касания)
+let audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+document.body.addEventListener("click", function() {
+    audio.play();
+});
+
+// СЛУЧАЙНЫЕ КАРТИНКИ
+let things = [
+"dolphin","glass","vase","marker","cardboard",
+"pillow","old computer","rainbow","flower",
+"printer","paint","sun","cat","retro","vintage"
+];
+
+function createImage() {
+    let img = document.createElement("img");
+    img.className = "random";
+
+    let randomThing = things[Math.floor(Math.random() * things.length)];
+
+    img.src = "https://source.unsplash.com/150x150/?" + randomThing + "&" + Math.random();
+    img.style.left = Math.random() * window.innerWidth + "px";
+    img.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(img);
+}
+
+setInterval(createImage, 300);
+</script>
+
+</body>
+</html>
